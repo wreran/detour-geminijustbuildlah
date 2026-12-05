@@ -1,0 +1,7 @@
+{
+  "name": "detour-cloud-run-smoke",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs"
+  }
+}
