@@ -1,0 +1,509 @@
+/*
+ * DT Mascot Component Styles — Detour
+ * Lightweight, zero-dependency CSS animations using the supplied transparent PNG assets.
+ * Supports sizes 32px–160px via --dt-size and respects prefers-reduced-motion.
+ */
+
+.dt-mascot {
+  --dt-size: 96px;
+  --dt-size-clamped: clamp(32px, var(--dt-size), 160px);
+  --dt-dot-color-1: #5a529b;
+  --dt-dot-color-2: #7c72c4;
+  --dt-dot-color-3: #30264c;
+  --dt-alert-fill: #ff7a45;
+  --dt-alert-stroke: #30264c;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dt-size-clamped);
+  height: var(--dt-size-clamped);
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  flex-shrink: 0;
+  contain: layout style;
+}
+
+.dt-mascot__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  transform-origin: 50% 88%;
+  will-change: transform;
+}
+
+.dt-mascot__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  transform-origin: 50% 84%;
+  will-change: transform;
+}
+
+/* Stacked pose layers for flash-free, smooth state crossfades */
+.dt-mascot__pose {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 200ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.dt-mascot[data-state="idle"] .dt-mascot__pose[data-pose="idle"],
+.dt-mascot[data-state="thinking"] .dt-mascot__pose[data-pose="thinking"],
+.dt-mascot[data-state="alert"] .dt-mascot__pose[data-pose="alert"],
+.dt-mascot[data-state="happy"] .dt-mascot__pose[data-pose="happy"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   IDLE: Gentle breathing + subtle, occasional bounce
+   ========================================================================== */
+
+.dt-mascot[data-state="idle"] .dt-mascot__stage {
+  animation: dt-idle-breathe 3.4s ease-in-out infinite;
+}
+
+.dt-mascot[data-state="idle"] .dt-mascot__body {
+  animation: dt-idle-bounce 8.5s ease-in-out infinite;
+}
+
+@keyframes dt-idle-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-1.2%) scale(1.018, 0.986);
+  }
+}
+
+@keyframes dt-idle-bounce {
+  0%,
+  76%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  79% {
+    transform: translateY(1.6%) scale(1.024, 0.976);
+  }
+  84% {
+    transform: translateY(-5.5%) scale(0.984, 1.022);
+  }
+  89% {
+    transform: translateY(1%) scale(1.015, 0.988);
+  }
+  94% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* ==========================================================================
+   THINKING: Gentle side-to-side rocking + three animated dots
+   ========================================================================== */
+
+.dt-mascot[data-state="thinking"] .dt-mascot__stage {
+  animation: none;
+}
+
+.dt-mascot[data-state="thinking"] .dt-mascot__body {
+  animation: dt-thinking-rock 2.4s ease-in-out infinite;
+}
+
+@keyframes dt-thinking-rock {
+  0%,
+  100% {
+    transform: rotate(-3.6deg) translateY(0);
+  }
+  25% {
+    transform: rotate(0deg) translateY(-2.2%);
+  }
+  50% {
+    transform: rotate(3.6deg) translateY(0);
+  }
+  75% {
+    transform: rotate(0deg) translateY(-2.2%);
+  }
+}
+
+.dt-mascot__thinking-dots {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  display: inline-flex;
+  align-items: center;
+  gap: max(2px, calc(var(--dt-size-clamped) * 0.036));
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px) scale(0.85);
+  transition:
+    opacity 180ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dt-mascot[data-state="thinking"] .dt-mascot__thinking-dots {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.dt-mascot__dot {
+  width: max(4px, calc(var(--dt-size-clamped) * 0.068));
+  height: max(4px, calc(var(--dt-size-clamped) * 0.068));
+  border-radius: 999px;
+  background: var(--dt-dot-color-1);
+  box-shadow: 0 0 0 max(1px, calc(var(--dt-size-clamped) * 0.012)) rgba(255, 255, 255, 0.72);
+  opacity: 0.45;
+  transform: translateY(0) scale(0.85);
+}
+
+.dt-mascot__dot:nth-child(2) {
+  background: var(--dt-dot-color-2);
+}
+
+.dt-mascot__dot:nth-child(3) {
+  background: var(--dt-dot-color-3);
+}
+
+.dt-mascot[data-state="thinking"] .dt-mascot__dot {
+  animation: dt-dot-wave 1.15s ease-in-out infinite;
+}
+
+.dt-mascot[data-state="thinking"] .dt-mascot__dot:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.dt-mascot[data-state="thinking"] .dt-mascot__dot:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.dt-mascot[data-state="thinking"] .dt-mascot__dot:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+@keyframes dt-dot-wave {
+  0%,
+  70%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0) scale(0.82);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(calc(var(--dt-size-clamped) * -0.055)) scale(1.12);
+  }
+}
+
+/* ==========================================================================
+   ALERT: One quick upward bounce + small animated exclamation mark
+   ========================================================================== */
+
+.dt-mascot[data-state="alert"] .dt-mascot__stage {
+  animation: none;
+}
+
+.dt-mascot[data-state="alert"] .dt-mascot__body {
+  animation: dt-alert-bounce 540ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+@keyframes dt-alert-bounce {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  16% {
+    transform: translateY(2.2%) scale(1.035, 0.962);
+  }
+  44% {
+    transform: translateY(-11%) scale(0.96, 1.052);
+  }
+  74% {
+    transform: translateY(1.2%) scale(1.018, 0.985);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+.dt-mascot__alert-mark {
+  position: absolute;
+  top: 5%;
+  right: 7%;
+  width: max(10px, calc(var(--dt-size-clamped) * 0.165));
+  height: max(13px, calc(var(--dt-size-clamped) * 0.22));
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(20%) scale(0.4) rotate(8deg);
+  transform-origin: 50% 85%;
+}
+
+.dt-mascot__alert-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgba(48, 38, 76, 0.22));
+}
+
+.dt-mascot__alert-mark path,
+.dt-mascot__alert-mark circle {
+  fill: var(--dt-alert-fill);
+  stroke: var(--dt-alert-stroke);
+  stroke-width: 2.1;
+  stroke-linejoin: round;
+}
+
+.dt-mascot[data-state="alert"] .dt-mascot__alert-mark {
+  animation: dt-alert-pop 620ms cubic-bezier(0.22, 1.25, 0.36, 1) 1 forwards;
+}
+
+@keyframes dt-alert-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(28%) scale(0.35) rotate(10deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(-10%) scale(1.16) rotate(4deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(2%) scale(0.96) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(6deg);
+  }
+}
+
+/* ==========================================================================
+   HAPPY: Small celebratory jump, squash & stretch, colourful stars
+   ========================================================================== */
+
+.dt-mascot[data-state="happy"] .dt-mascot__stage {
+  animation: none;
+}
+
+.dt-mascot[data-state="happy"] .dt-mascot__body {
+  animation: dt-happy-jump 980ms cubic-bezier(0.28, 0.84, 0.42, 1) 1 forwards;
+}
+
+@keyframes dt-happy-jump {
+  0% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+  16% {
+    transform: translateY(4.2%) scale(1.085, 0.905) rotate(0deg);
+  }
+  44% {
+    transform: translateY(-14.5%) scale(0.925, 1.085) rotate(-2.2deg);
+  }
+  66% {
+    transform: translateY(3.2%) scale(1.07, 0.928) rotate(1.2deg);
+  }
+  82% {
+    transform: translateY(-4.5%) scale(0.975, 1.032) rotate(-0.8deg);
+  }
+  92% {
+    transform: translateY(0.8%) scale(1.015, 0.988) rotate(0deg);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+}
+
+.dt-mascot__stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dt-mascot__star {
+  position: absolute;
+  width: max(7px, calc(var(--dt-size-clamped) * 0.135));
+  height: max(7px, calc(var(--dt-size-clamped) * 0.135));
+  opacity: 0;
+  transform: translate(0, 0) scale(0.2) rotate(0deg);
+  filter: drop-shadow(0 1px 1px rgba(48, 38, 76, 0.18));
+}
+
+.dt-mascot__star--1 {
+  top: 6%;
+  left: 10%;
+  color: #ffc845;
+  --dt-star-dx: -16%;
+  --dt-star-dy: -24%;
+}
+
+.dt-mascot__star--2 {
+  top: 4%;
+  right: 12%;
+  color: #ff7e67;
+  width: max(6px, calc(var(--dt-size-clamped) * 0.12));
+  height: max(6px, calc(var(--dt-size-clamped) * 0.12));
+  --dt-star-dx: 18%;
+  --dt-star-dy: -22%;
+}
+
+.dt-mascot__star--3 {
+  top: 34%;
+  left: 2%;
+  color: #7c72c4;
+  width: max(5px, calc(var(--dt-size-clamped) * 0.105));
+  height: max(5px, calc(var(--dt-size-clamped) * 0.105));
+  --dt-star-dx: -24%;
+  --dt-star-dy: -8%;
+}
+
+.dt-mascot__star--4 {
+  top: 30%;
+  right: 2%;
+  color: #5bc0ff;
+  width: max(6px, calc(var(--dt-size-clamped) * 0.115));
+  height: max(6px, calc(var(--dt-size-clamped) * 0.115));
+  --dt-star-dx: 24%;
+  --dt-star-dy: -10%;
+}
+
+.dt-mascot__star--5 {
+  top: 12%;
+  left: 44%;
+  color: #38c6a8;
+  width: max(5px, calc(var(--dt-size-clamped) * 0.095));
+  height: max(5px, calc(var(--dt-size-clamped) * 0.095));
+  --dt-star-dx: -4%;
+  --dt-star-dy: -30%;
+}
+
+.dt-mascot__star--6 {
+  bottom: 14%;
+  right: 6%;
+  color: #ffa93a;
+  width: max(5px, calc(var(--dt-size-clamped) * 0.105));
+  height: max(5px, calc(var(--dt-size-clamped) * 0.105));
+  --dt-star-dx: 20%;
+  --dt-star-dy: 14%;
+}
+
+.dt-mascot[data-state="happy"] .dt-mascot__star {
+  animation: dt-star-burst 1250ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.dt-mascot[data-state="happy"] .dt-mascot__star--1 {
+  animation-delay: 80ms;
+}
+.dt-mascot[data-state="happy"] .dt-mascot__star--2 {
+  animation-delay: 140ms;
+}
+.dt-mascot[data-state="happy"] .dt-mascot__star--3 {
+  animation-delay: 190ms;
+}
+.dt-mascot[data-state="happy"] .dt-mascot__star--4 {
+  animation-delay: 110ms;
+}
+.dt-mascot[data-state="happy"] .dt-mascot__star--5 {
+  animation-delay: 220ms;
+}
+.dt-mascot[data-state="happy"] .dt-mascot__star--6 {
+  animation-delay: 170ms;
+}
+
+@keyframes dt-star-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2) rotate(-18deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(var(--dt-star-dx), var(--dt-star-dy)) scale(1.18) rotate(12deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(calc(var(--dt-star-dx) * 1.12), calc(var(--dt-star-dy) * 1.15)) scale(0.94) rotate(24deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dt-star-dx) * 1.25), calc(var(--dt-star-dy) * 1.35)) scale(0.45) rotate(36deg);
+  }
+}
+
+/* Temporary class used by JS to restart one-shot animations cleanly */
+.dt-mascot--retrigger .dt-mascot__stage,
+.dt-mascot--retrigger .dt-mascot__body,
+.dt-mascot--retrigger .dt-mascot__alert-mark,
+.dt-mascot--retrigger .dt-mascot__star {
+  animation: none !important;
+}
+
+/* ==========================================================================
+   REDUCED MOTION: Respect OS preference and explicit data-reduced-motion="true"
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-mascot:not([data-reduced-motion="false"]) .dt-mascot__stage,
+  .dt-mascot:not([data-reduced-motion="false"]) .dt-mascot__body,
+  .dt-mascot:not([data-reduced-motion="false"]) .dt-mascot__dot,
+  .dt-mascot:not([data-reduced-motion="false"]) .dt-mascot__alert-mark,
+  .dt-mascot:not([data-reduced-motion="false"]) .dt-mascot__star {
+    animation: none !important;
+  }
+
+  .dt-mascot:not([data-reduced-motion="false"]) .dt-mascot__pose {
+    transform: none;
+    transition: opacity 120ms ease;
+  }
+
+  .dt-mascot:not([data-reduced-motion="false"])[data-state="thinking"] .dt-mascot__dot {
+    opacity: 0.85;
+    transform: none;
+  }
+
+  .dt-mascot:not([data-reduced-motion="false"])[data-state="alert"] .dt-mascot__alert-mark {
+    opacity: 1;
+    transform: rotate(6deg);
+  }
+
+  .dt-mascot:not([data-reduced-motion="false"])[data-state="happy"] .dt-mascot__star {
+    opacity: 0.95;
+    transform: translate(var(--dt-star-dx), var(--dt-star-dy)) scale(0.92);
+  }
+}
+
+.dt-mascot[data-reduced-motion="true"] .dt-mascot__stage,
+.dt-mascot[data-reduced-motion="true"] .dt-mascot__body,
+.dt-mascot[data-reduced-motion="true"] .dt-mascot__dot,
+.dt-mascot[data-reduced-motion="true"] .dt-mascot__alert-mark,
+.dt-mascot[data-reduced-motion="true"] .dt-mascot__star {
+  animation: none !important;
+}
+
+.dt-mascot[data-reduced-motion="true"] .dt-mascot__pose {
+  transform: none;
+  transition: opacity 120ms ease;
+}
+
+.dt-mascot[data-reduced-motion="true"][data-state="thinking"] .dt-mascot__dot {
+  opacity: 0.85;
+  transform: none;
+}
+
+.dt-mascot[data-reduced-motion="true"][data-state="alert"] .dt-mascot__alert-mark {
+  opacity: 1;
+  transform: rotate(6deg);
+}
+
+.dt-mascot[data-reduced-motion="true"][data-state="happy"] .dt-mascot__star {
+  opacity: 0.95;
+  transform: translate(var(--dt-star-dx), var(--dt-star-dy)) scale(0.92);
+}

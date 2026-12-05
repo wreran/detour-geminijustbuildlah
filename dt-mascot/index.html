@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DT Mascot — Interactive Animation Preview (Detour)</title>
+    <link rel="stylesheet" href="./dt-mascot.css" />
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --card: #ffffff;
+        --ink: #221d33;
+        --muted: #665f7a;
+        --border: #e5e0d6;
+        --accent: #5a529b;
+        --accent-soft: #eeeafd;
+        --accent-warm: #ff7a45;
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top right, #fff8ee 0%, var(--bg) 52%, #efecf8 100%);
+        padding: 24px 16px 48px;
+      }
+
+      .page {
+        max-width: 920px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+      }
+
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 16px;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+
+      .header p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      @media (max-width: 780px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: 0 8px 28px rgba(34, 29, 51, 0.05);
+      }
+
+      .card h2 {
+        margin: 0 0 14px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+
+      /* Preview stage */
+      .stage-wrap {
+        position: relative;
+        min-height: 270px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 20px;
+        transition: background 180ms ease, border-color 180ms ease;
+      }
+
+      .stage-wrap[data-surface="warm"] {
+        background: linear-gradient(180deg, #fffdf9 0%, #f6efe3 100%);
+      }
+
+      .stage-wrap[data-surface="light"] {
+        background: #ffffff;
+      }
+
+      .stage-wrap[data-surface="dark"] {
+        background: #1b1829;
+        border-color: #322c4a;
+      }
+
+      .stage-wrap[data-surface="checker"] {
+        background-color: #ffffff;
+        background-image:
+          linear-gradient(45deg, #e7e5ee 25%, transparent 25%),
+          linear-gradient(-45deg, #e7e5ee 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #e7e5ee 75%),
+          linear-gradient(-45deg, transparent 75%, #e7e5ee 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      }
+
+      .stage-status {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.88);
+        color: var(--ink);
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: 1px solid rgba(34, 29, 51, 0.1);
+        backdrop-filter: blur(6px);
+      }
+
+      .stage-size-pill {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.88);
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        border: 1px solid rgba(34, 29, 51, 0.1);
+      }
+
+      .surface-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .chip {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #faf9f6;
+        color: var(--ink);
+        padding: 6px 11px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 140ms ease;
+      }
+
+      .chip:hover {
+        border-color: var(--accent);
+      }
+
+      .chip[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      /* State buttons */
+      .state-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .state-btn {
+        appearance: none;
+        text-align: left;
+        padding: 12px 14px;
+        border-radius: 13px;
+        border: 1.5px solid var(--border);
+        background: #fcfbf9;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          transform 120ms ease,
+          border-color 140ms ease,
+          background 140ms ease,
+          box-shadow 140ms ease;
+      }
+
+      .state-btn:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .state-btn[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        box-shadow: 0 4px 14px rgba(90, 82, 155, 0.14);
+      }
+
+      .state-btn__title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 0.94rem;
+      }
+
+      .state-btn__key {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--muted);
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(34, 29, 51, 0.06);
+      }
+
+      .state-btn__desc {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.78rem;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+
+      .control-group {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+      }
+
+      .control-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+        font-size: 0.86rem;
+        font-weight: 600;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .preset-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.86rem;
+      }
+
+      .toggle-row small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.76rem;
+        margin-top: 2px;
+      }
+
+      .switch {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .switch__track {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: #d6d2df;
+        cursor: pointer;
+        transition: background 160ms ease;
+      }
+
+      .switch__track::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        transition: transform 160ms ease;
+      }
+
+      .switch input:checked + .switch__track {
+        background: var(--accent);
+      }
+
+      .switch input:checked + .switch__track::after {
+        transform: translateX(20px);
+      }
+
+      /* Multi-size verification strip & companion bar */
+      .lower-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      @media (max-width: 780px) {
+        .lower-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .size-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-around;
+        gap: 16px;
+        padding: 14px 8px 4px;
+      }
+
+      .size-sample {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .size-sample span {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .companion-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #fbf9f4 0%, #f1eefb 100%);
+        border: 1px solid var(--border);
+      }
+
+      .companion-text strong {
+        display: block;
+        font-size: 0.88rem;
+      }
+
+      .companion-text span {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .event-log {
+        margin: 14px 0 0;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #f8f7fb;
+        border: 1px solid var(--border);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.76rem;
+        color: #41395a;
+        max-height: 112px;
+        overflow-y: auto;
+        line-height: 1.5;
+      }
+
+      .file-warning {
+        display: none;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: #fff4e5;
+        border: 1px solid #f4c687;
+        color: #6b4300;
+        font-size: 0.86rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div id="file-warning" class="file-warning" role="alert">
+        You're viewing DT's idle animation. For the animation controls,
+        <a href="http://127.0.0.1:4173/">open the local preview</a>.
+        If the server is stopped, run <code>python -m http.server 4173 --bind 127.0.0.1 --directory dt-mascot</code>
+        from the repo root.
+      </div>
+
+      <header class="header">
+        <div>
+          <h1>DT Mascot — Interactive Preview</h1>
+          <p>Detour's travel companion mascot using the exact transparent PNG artwork.</p>
+        </div>
+        <span class="badge">Zero dependencies &middot; 32px–160px &middot; prefers-reduced-motion</span>
+      </header>
+
+      <section class="grid">
+        <!-- Main Interactive Stage -->
+        <div class="card">
+          <h2>Live Stage</h2>
+          <div id="stage-wrap" class="stage-wrap" data-surface="warm">
+            <span id="stage-status" class="stage-status">State: idle</span>
+            <span id="stage-size-pill" class="stage-size-pill">128px</span>
+            <div id="primary-mascot-host">
+              <div class="dt-mascot" data-state="idle" style="--dt-size: 128px">
+                <div class="dt-mascot__stage">
+                  <div class="dt-mascot__body">
+                    <img class="dt-mascot__pose" data-pose="idle" src="./assets/dt-default.png" alt="DT mascot" width="128" height="128">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="surface-bar" role="group" aria-label="Background surface">
+            <button type="button" class="chip" data-surface="warm" aria-pressed="true">Warm</button>
+            <button type="button" class="chip" data-surface="light" aria-pressed="false">White</button>
+            <button type="button" class="chip" data-surface="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="chip" data-surface="checker" aria-pressed="false">
+              Transparency grid
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="card">
+          <h2>Animation States</h2>
+          <div class="state-grid" role="group" aria-label="Mascot states">
+            <button type="button" class="state-btn" data-set-state="idle" aria-pressed="true">
+              <span class="state-btn__title">Idle <span class="state-btn__key">1</span></span>
+              <span class="state-btn__desc">Gentle breathing &amp; subtle occasional bounce</span>
+            </button>
+
+            <button type="button" class="state-btn" data-set-state="thinking" aria-pressed="false">
+              <span class="state-btn__title">Thinking <span class="state-btn__key">2</span></span>
+              <span class="state-btn__desc">Side-to-side rocking &amp; 3 animated dots loop</span>
+            </button>
+
+            <button type="button" class="state-btn" data-set-state="alert" aria-pressed="false">
+              <span class="state-btn__title">Alert <span class="state-btn__key">3</span></span>
+              <span class="state-btn__desc">One quick upward bounce &amp; attentive mark</span>
+            </button>
+
+            <button type="button" class="state-btn" data-set-state="happy" aria-pressed="false">
+              <span class="state-btn__title">Happy <span class="state-btn__key">4</span></span>
+              <span class="state-btn__desc">Jump, squash &amp; stretch, stars, returns to idle</span>
+            </button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-row">
+              <label for="size-slider">Mascot Size</label>
+              <span id="size-readout">128px</span>
+            </div>
+            <input id="size-slider" type="range" min="32" max="160" step="2" value="128" />
+            <div class="preset-row" role="group" aria-label="Size presets">
+              <button type="button" class="chip" data-size="32">32px</button>
+              <button type="button" class="chip" data-size="48">48px</button>
+              <button type="button" class="chip" data-size="64">64px</button>
+              <button type="button" class="chip" data-size="96">96px</button>
+              <button type="button" class="chip" data-size="128" aria-pressed="true">128px</button>
+              <button type="button" class="chip" data-size="160">160px</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="toggle-row">
+              <div>
+                <strong>Simulate Reduced Motion</strong>
+                <small id="rm-hint">Follows prefers-reduced-motion automatically when off.</small>
+              </div>
+              <label class="switch">
+                <input id="reduced-motion-toggle" type="checkbox" />
+                <span class="switch__track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <!-- Multi-size Strip -->
+        <div class="card">
+          <h2>Scale Check (32px – 160px)</h2>
+          <div class="size-strip">
+            <div class="size-sample">
+              <dt-mascot class="synced-mascot" state="idle" size="32" asset-base="./assets"></dt-mascot>
+              <span>32px</span>
+            </div>
+            <div class="size-sample">
+              <dt-mascot class="synced-mascot" state="idle" size="48" asset-base="./assets"></dt-mascot>
+              <span>48px</span>
+            </div>
+            <div class="size-sample">
+              <dt-mascot class="synced-mascot" state="idle" size="80" asset-base="./assets"></dt-mascot>
+              <span>80px</span>
+            </div>
+            <div class="size-sample">
+              <dt-mascot class="synced-mascot" state="idle" size="128" asset-base="./assets"></dt-mascot>
+              <span>128px</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Companion Preview + Event Log -->
+        <div class="card">
+          <h2>In-App Context &amp; State Events</h2>
+          <div class="companion-bar">
+            <dt-mascot
+              id="companion-mascot"
+              class="synced-mascot"
+              state="idle"
+              size="44"
+              asset-base="./assets"
+            ></dt-mascot>
+            <div class="companion-text">
+              <strong id="companion-title">DT is ready for today's route</strong>
+              <span id="companion-subtitle">All stops look on track. Ask anytime.</span>
+            </div>
+          </div>
+          <div id="event-log" class="event-log" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('file-warning').style.display = 'block';
+      }
+    </script>
+    <script type="module">
+      import { createDTMascot, defineDTMascotElement } from './dt-mascot.mjs';
+
+      defineDTMascotElement();
+
+      const COMPANION_COPY = {
+        idle: {
+          title: "DT is ready for today's route",
+          subtitle: 'All stops look on track. Ask anytime.',
+        },
+        thinking: {
+          title: 'DT is checking your schedule...',
+          subtitle: 'Comparing transit times and opening hours.',
+        },
+        alert: {
+          title: 'Heads up — timing shift spotted!',
+          subtitle: 'Rain near Marina Bay may affect your 3:00 PM walk.',
+        },
+        happy: {
+          title: 'Plan updated cleanly!',
+          subtitle: 'Swapped in an indoor stop with 15 minutes to spare.',
+        },
+      };
+
+      const stageWrap = document.getElementById('stage-wrap');
+      const stageStatus = document.getElementById('stage-status');
+      const stageSizePill = document.getElementById('stage-size-pill');
+      const sizeSlider = document.getElementById('size-slider');
+      const sizeReadout = document.getElementById('size-readout');
+      const rmToggle = document.getElementById('reduced-motion-toggle');
+      const rmHint = document.getElementById('rm-hint');
+      const companionTitle = document.getElementById('companion-title');
+      const companionSubtitle = document.getElementById('companion-subtitle');
+      const eventLog = document.getElementById('event-log');
+      const stateButtons = Array.from(document.querySelectorAll('[data-set-state]'));
+      const sizeButtons = Array.from(document.querySelectorAll('[data-size]'));
+      const surfaceButtons = Array.from(document.querySelectorAll('[data-surface]'));
+      const syncedElements = Array.from(document.querySelectorAll('.synced-mascot'));
+
+      function appendLog(message) {
+        const time = new Date().toLocaleTimeString([], {
+          hour12: false,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+        const line = document.createElement('div');
+        line.textContent = `[${time}] ${message}`;
+        eventLog.prepend(line);
+        while (eventLog.children.length > 12) {
+          eventLog.lastElementChild.remove();
+        }
+      }
+
+      function syncUiState(state) {
+        stageStatus.textContent = `State: ${state}`;
+        for (const btn of stateButtons) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.setState === state));
+        }
+        const copy = COMPANION_COPY[state] || COMPANION_COPY.idle;
+        companionTitle.textContent = copy.title;
+        companionSubtitle.textContent = copy.subtitle;
+      }
+
+      const mascot = createDTMascot(null, {
+        state: 'idle',
+        size: 128,
+        assetBase: './assets',
+        onStateChange: ({ state, previousState, reason }) => {
+          syncUiState(state);
+          const suffix = reason === 'auto' ? ' (auto-return)' : '';
+          appendLog(`${previousState} -> ${state}${suffix}`);
+        },
+      });
+      document.getElementById('primary-mascot-host').replaceChildren(mascot.element);
+
+      function setAllStates(nextState) {
+        mascot.setState(nextState, { retrigger: true, reason: 'preview-button' });
+        for (const el of syncedElements) {
+          el.state = nextState;
+        }
+      }
+
+      function updateSize(px) {
+        const clamped = mascot.setSize(px);
+        sizeSlider.value = String(clamped);
+        sizeReadout.textContent = `${clamped}px`;
+        stageSizePill.textContent = `${clamped}px`;
+        for (const btn of sizeButtons) {
+          btn.setAttribute('aria-pressed', String(Number(btn.dataset.size) === clamped));
+        }
+      }
+
+      for (const btn of stateButtons) {
+        btn.addEventListener('click', () => {
+          setAllStates(btn.dataset.setState);
+        });
+      }
+
+      sizeSlider.addEventListener('input', (event) => {
+        updateSize(Number(event.target.value));
+      });
+
+      for (const btn of sizeButtons) {
+        btn.addEventListener('click', () => {
+          updateSize(Number(btn.dataset.size));
+        });
+      }
+
+      for (const btn of surfaceButtons) {
+        btn.addEventListener('click', () => {
+          const surface = btn.dataset.surface;
+          stageWrap.dataset.surface = surface;
+          for (const other of surfaceButtons) {
+            other.setAttribute('aria-pressed', String(other === btn));
+          }
+        });
+      }
+
+      const osReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (osReducedMotion.matches) {
+        rmToggle.checked = true;
+        rmHint.textContent = 'OS prefers-reduced-motion is active.';
+      }
+
+      rmToggle.addEventListener('change', () => {
+        const forced = rmToggle.checked ? true : null;
+        mascot.setReducedMotion(forced);
+        for (const el of syncedElements) {
+          if (forced === true) {
+            el.setAttribute('reduced-motion', 'true');
+          } else {
+            el.removeAttribute('reduced-motion');
+          }
+        }
+        appendLog(`reduced-motion: ${forced === true ? 'forced on' : 'auto (OS)'}`);
+      });
+
+      // Keyboard shortcuts 1–4 for quick testing
+      window.addEventListener('keydown', (event) => {
+        if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+          return;
+        }
+        const keyMap = { '1': 'idle', '2': 'thinking', '3': 'alert', '4': 'happy' };
+        if (keyMap[event.key]) {
+          setAllStates(keyMap[event.key]);
+        }
+      });
+
+      appendLog('DT mascot initialized (state: idle, size: 128px)');
+    </script>
+  </body>
+</html>

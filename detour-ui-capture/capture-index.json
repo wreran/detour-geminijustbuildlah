@@ -1,0 +1,307 @@
+[
+  {
+    "file": "01-landing-import-default.png",
+    "scenario": "Landing and default import form are the same view.",
+    "height": 844
+  },
+  {
+    "file": "02-import-input-validation.png",
+    "scenario": "Submitting without text or image triggers inline validation.",
+    "height": 844
+  },
+  {
+    "file": "03-import-provider-error.png",
+    "scenario": "Provider error with retry and manual entry available.",
+    "height": 844
+  },
+  {
+    "file": "04-manual-entry-empty.png",
+    "scenario": "Blank manual itinerary form.",
+    "height": 1279
+  },
+  {
+    "file": "05-manual-entry-add-stop.png",
+    "scenario": "A second empty stop is added in the editor.",
+    "height": 1896
+  },
+  {
+    "file": "06-review-unconfirmed-fields.png",
+    "scenario": "Review exposes unknown schedule, booking and missing times. This is the implemented clarification surface.",
+    "height": 1896
+  },
+  {
+    "file": "07-screenshot-selected.png",
+    "scenario": "PNG selected through the native file input.",
+    "height": 844
+  },
+  {
+    "file": "08-screenshot-import-loading.png",
+    "scenario": "Image import in flight.",
+    "height": 844
+  },
+  {
+    "file": "09-screenshot-import-review.png",
+    "scenario": "Extracted review after uploading the synthetic itinerary PNG.",
+    "height": 3746
+  },
+  {
+    "file": "10-text-itinerary-filled.png",
+    "scenario": "Realistic sample text entered into the import form.",
+    "height": 844
+  },
+  {
+    "file": "11-text-import-loading.png",
+    "scenario": "Pasted itinerary import in flight.",
+    "height": 844
+  },
+  {
+    "file": "12-text-import-review.png",
+    "scenario": "All five structured stops in the review form.",
+    "height": 3746
+  },
+  {
+    "file": "13-today-route-loading.png",
+    "scenario": "Trip confirmed and route comparison in flight.",
+    "height": 1788
+  },
+  {
+    "file": "14-today-default-walking.png",
+    "scenario": "In-progress activity, next stop, walking departure buffer, fixed commitments and later stops.",
+    "height": 1966
+  },
+  {
+    "file": "15-today-transit-selected.png",
+    "scenario": "Transit selected with mode-specific guidance.",
+    "height": 1922
+  },
+  {
+    "file": "16-today-mode-unavailable.png",
+    "scenario": "Selected Bike tab has an unavailable estimate and retains the Maps handoff.",
+    "height": 1809
+  },
+  {
+    "file": "17-plans-activity-cards.png",
+    "scenario": "Full itinerary and inline activity details, times and booking/scheduling tags.",
+    "height": 1077
+  },
+  {
+    "file": "18-edit-activity.png",
+    "scenario": "Trip and activity editor opened from Plans.",
+    "height": 3746
+  },
+  {
+    "file": "19-edit-invalid-time.png",
+    "scenario": "Inline schedule-validation error for an end time before the start.",
+    "height": 3814
+  },
+  {
+    "file": "20-plans-completed-stop.png",
+    "scenario": "Plans after saving an edit. Lunch is marked Completed.",
+    "height": 1126
+  },
+  {
+    "file": "21-replace-existing-itinerary.png",
+    "scenario": "Import form reached from Plans with existing itinerary navigation.",
+    "height": 844
+  },
+  {
+    "file": "22-proactive-risk-research.png",
+    "scenario": "Delay warning and automatic Gemini/Maps research in flight.",
+    "height": 2103
+  },
+  {
+    "file": "23-proactive-before-after-proposal.png",
+    "scenario": "Ready proposal with before/after schedule, trade-off, protected commitments and route evidence.",
+    "height": 2831
+  },
+  {
+    "file": "24-proactive-approval-verifying.png",
+    "scenario": "Approval is checking route feasibility again.",
+    "height": 2893
+  },
+  {
+    "file": "25-proactive-approved-today.png",
+    "scenario": "Today after the approved change, with Undo and confirmation.",
+    "height": 1695
+  },
+  {
+    "file": "26-proactive-approved-plans.png",
+    "scenario": "Plans after approval. Shopping moves to 16:15 and the gallery stays at 15:00.",
+    "height": 1227
+  },
+  {
+    "file": "27-proactive-undone-plans.png",
+    "scenario": "Undo restores the original Plans schedule and removes the undo control.",
+    "height": 1126
+  },
+  {
+    "file": "28-proactive-dismissed.png",
+    "scenario": "Dismissing clears the alert and leaves the schedule as originally planned.",
+    "height": 1804
+  },
+  {
+    "file": "29-proactive-no-feasible-change.png",
+    "scenario": "Research returns no feasible change with evidence and a retry action.",
+    "height": 2525
+  },
+  {
+    "file": "30-proactive-approval-rejected.png",
+    "scenario": "Updated route evidence blocks approval and asks the traveller to check again.",
+    "height": 2549
+  },
+  {
+    "file": "31-proactive-departure-overdue.png",
+    "scenario": "Late alert after the buffered departure deadline.",
+    "height": 2016
+  },
+  {
+    "file": "32-today-location-denied.png",
+    "scenario": "Browser denies location. The route card retains the Maps link.",
+    "height": 1531
+  },
+  {
+    "file": "33-today-route-error.png",
+    "scenario": "Routes endpoint unavailable with a directions fallback.",
+    "height": 1552
+  },
+  {
+    "file": "34-today-empty-no-upcoming.png",
+    "scenario": "Same-day empty state after the last timed activity.",
+    "height": 844
+  },
+  {
+    "file": "35-chat-empty.png",
+    "scenario": "Default Detour AI conversation with no messages and location unavailable.",
+    "height": 844
+  },
+  {
+    "file": "36-chat-trip-preferences.png",
+    "scenario": "Expanded trip-scoped preferences editor with sample preferences.",
+    "height": 861
+  },
+  {
+    "file": "37-chat-place-search-in-progress.png",
+    "scenario": "Streaming AI tool status while place search runs.",
+    "height": 844
+  },
+  {
+    "file": "38-chat-walking-tool-in-progress.png",
+    "scenario": "Streaming AI tool status while a walking leg runs.",
+    "height": 886
+  },
+  {
+    "file": "39-chat-proposal.png",
+    "scenario": "Chat reply and a combined add/move proposal with an inline time comparison.",
+    "height": 1482
+  },
+  {
+    "file": "40-chat-proposal-evidence-expanded.png",
+    "scenario": "Expanded place sources and walking evidence for the chat proposal.",
+    "height": 1787
+  },
+  {
+    "file": "41-chat-proposal-dismissed.png",
+    "scenario": "Dismissed proposal remains in chat history.",
+    "height": 1462
+  },
+  {
+    "file": "42-chat-approval-verifying.png",
+    "scenario": "Chat acceptance is rechecking walking times.",
+    "height": 1521
+  },
+  {
+    "file": "43-chat-proposal-approved.png",
+    "scenario": "Accepted proposal stays in chat history with the applied status.",
+    "height": 1511
+  },
+  {
+    "file": "44-chat-approved-plans.png",
+    "scenario": "Plans after chat approval show the added coffee, rescheduled shopping and Undo.",
+    "height": 1307
+  },
+  {
+    "file": "45-chat-undone-plans.png",
+    "scenario": "Plans after undoing a chat change.",
+    "height": 1126
+  },
+  {
+    "file": "46-chat-place-recommendations.png",
+    "scenario": "Two place recommendations with expanded source links and addresses.",
+    "height": 1128
+  },
+  {
+    "file": "47-chat-follow-up-question.png",
+    "scenario": "Conversational clarification asking how much time is available.",
+    "height": 844
+  },
+  {
+    "file": "48-chat-tool-error.png",
+    "scenario": "Unavailable Places tool step and chat error response.",
+    "height": 876
+  },
+  {
+    "file": "49-chat-proactive-alert-link.png",
+    "scenario": "Active Today warning is linked from the Detour AI context card.",
+    "height": 844
+  },
+  {
+    "file": "50-privacy-policy.png",
+    "scenario": "Footer-linked privacy policy.",
+    "height": 844
+  },
+  {
+    "file": "51-terms-of-use.png",
+    "scenario": "Footer-linked terms of use.",
+    "height": 844
+  },
+  {
+    "file": "52-today-drive-selected.png",
+    "scenario": "Drive selected with its own estimate and departure deadline.",
+    "height": 1966
+  },
+  {
+    "file": "53-today-motorbike-selected.png",
+    "scenario": "Motorbike selected with its own estimate and departure deadline.",
+    "height": 1966
+  },
+  {
+    "file": "54-today-bike-selected.png",
+    "scenario": "Bike selected when an estimate is available.",
+    "height": 2103
+  },
+  {
+    "file": "55-map-preview-loading.png",
+    "scenario": "Route geometry is present and the embedded map preview is initializing.",
+    "height": 1896
+  },
+  {
+    "file": "56-map-preview-configuration-error.png",
+    "scenario": "Map preview reports missing configuration. The directions handoff is still available.",
+    "height": 1896
+  },
+  {
+    "file": "57-map-preview-no-path.png",
+    "scenario": "Route time is shown when the provider returns no drawable geometry.",
+    "height": 1917
+  },
+  {
+    "file": "58-chat-proposal-stale.png",
+    "scenario": "An itinerary edit invalidates the pending chat proposal and removes acceptance.",
+    "height": 1583
+  },
+  {
+    "file": "59-proactive-risk-needs-confirmation.png",
+    "scenario": "An unconfirmed stop triggers a risk alert, a prompt to check Plans, and Today’s unconfirmed-scheduling notice.",
+    "height": 2183
+  },
+  {
+    "file": "60-today-upcoming-trip-preview.png",
+    "scenario": "Today previews an itinerary dated tomorrow.",
+    "height": 1711
+  },
+  {
+    "file": "61-today-trip-day-passed.png",
+    "scenario": "Today after the itinerary date has passed.",
+    "height": 897
+  }
+]

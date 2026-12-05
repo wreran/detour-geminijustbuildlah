@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Detour · Trip planner</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dt-mascot.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body class="planner">
+  <main id="app" class="shell" tabindex="-1"></main>
+  <p id="status" class="shell status" role="status" aria-live="polite"></p>
+  <footer class="shell hint"><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of use</a></footer>
+  <nav id="nav" aria-label="Trip" hidden>
+    <button type="button" data-view="today">Today</button>
+    <button type="button" data-view="plans">Plans</button>
+    <button type="button" data-view="chat">Detour AI</button>
+  </nav>
+</body>
+</html>

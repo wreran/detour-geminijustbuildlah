@@ -1,0 +1,16 @@
+{
+  "name": "detour",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check documents.mjs && node --check public/documents.mjs && node --check agent.mjs && node --check chat-agent.mjs && node --check public/chat-plan.mjs && node --check public/chat.mjs && node --check public/replan.mjs && node --check public/trip.mjs && node --check public/app.mjs && node --check public/location.mjs && node --check public/route-map.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "yauzl": "3.4.0"
+  }
+}

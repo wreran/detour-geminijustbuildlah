@@ -1,0 +1,169 @@
+<div id="detour-ticket-preview" class="viz-dotted-background">
+  <article class="dt-phone" aria-label="Detour mobile preview">
+    <header class="dt-header">
+      <span class="dt-brand"><span class="dt-mark"><i data-lucide="signpost" aria-hidden="true"></i></span> Detour</span>
+      <span class="dt-demo">Demo · 2:25 pm</span>
+    </header>
+    <main class="dt-body">
+      <section data-view="today">
+        <div class="dt-kicker">Singapore · Sat, 5 Dec</div>
+        <h2>Today</h2>
+        <div class="dt-next">
+          <div class="dt-kicker">Up next · 3:00 pm</div>
+          <h3>National Gallery Singapore</h3>
+          <p>Leave by <strong>2:40 pm</strong> · 10 min walk <span class="dt-quiet">(demo)</span></p>
+        </div>
+        <div class="dt-document">
+          <span class="dt-file-icon"><i data-lucide="ticket" aria-hidden="true"></i></span>
+          <div><strong data-ticket-title>Gallery admission</strong><p data-ticket-subtitle>Booking confirmed · No ticket linked</p></div>
+          <button type="button" data-action="today-ticket" class="dt-button dt-secondary">Add ticket</button>
+        </div>
+        <div class="dt-later"><span class="dt-kicker">Later today</span><div><span>Dinner at Lau Pa Sat</span><span>6:30 pm</span></div></div>
+      </section>
+      <section data-view="plans" hidden>
+        <div class="dt-kicker">Singapore · Sat, 5 Dec</div>
+        <h2>Plans</h2>
+        <div class="dt-next">
+          <div class="dt-kicker">3:00 pm · Fixed</div>
+          <h3>National Gallery Singapore</h3>
+          <p>Booking confirmed</p>
+        </div>
+        <div class="dt-plans-content" data-step="empty">
+          <h3>Documents</h3>
+          <p>Link an admission ticket to this stop.</p>
+          <button type="button" data-action="sample" class="dt-button">Use sample screenshot</button>
+        </div>
+        <div class="dt-plans-content" data-step="review" hidden>
+          <h3>Confirm ticket match</h3>
+          <p>Sample screenshot · 5 Dec, 3:00 pm</p>
+          <label for="dt-ticket-stop">Link to activity</label>
+          <select id="dt-ticket-stop">
+            <option value="gallery">National Gallery Singapore · 3:00 pm</option>
+            <option value="dinner">Dinner at Lau Pa Sat · 6:30 pm</option>
+          </select>
+          <div class="dt-actions">
+            <button type="button" data-action="link" class="dt-button">Confirm link</button>
+            <button type="button" data-action="cancel" class="dt-button dt-secondary">Cancel</button>
+          </div>
+        </div>
+        <div class="dt-plans-content" data-step="linked" hidden>
+          <h3>Ticket linked</h3>
+          <p data-linked-description></p>
+          <div class="dt-actions">
+            <button type="button" data-action="today" class="dt-button">Back to Today</button>
+            <button type="button" data-action="sample" class="dt-button dt-secondary">Edit link</button>
+          </div>
+        </div>
+      </section>
+      <section data-view="ticket" hidden>
+        <button type="button" data-action="today" class="dt-button dt-secondary">← Today</button>
+        <div class="dt-pass">
+          <div class="dt-kicker">Sample ticket · Gallery admission</div>
+          <h2>National Gallery Singapore</h2>
+          <p>Saturday, 5 December · 3:00 pm</p>
+          <div class="dt-pass-code" aria-hidden="true"><i data-lucide="qr-code"></i></div>
+          <p>Demo ticket · Invalid for entry</p>
+        </div>
+      </section>
+      <p class="dt-sr" data-status aria-live="polite"></p>
+    </main>
+    <nav class="dt-nav" aria-label="Detour navigation">
+      <button type="button" data-action="today" aria-current="page"><i data-lucide="sun" aria-hidden="true"></i>Today</button>
+      <button type="button" data-action="plans"><i data-lucide="calendar-days" aria-hidden="true"></i>Plans</button>
+    </nav>
+  </article>
+</div>
+<style>
+  #detour-ticket-preview {padding: 14px 0; font-family: system-ui, sans-serif; color-scheme: light dark;}
+  #detour-ticket-preview * {box-sizing: border-box;}
+  #detour-ticket-preview [hidden] {display: none !important;}
+  #detour-ticket-preview .dt-phone {--paper: light-dark(#fff, #1b2420); --ink: light-dark(#172d24, #f0f8f2); --soft: light-dark(#547064, #b6cec0); --line: light-dark(#dce8e1, #3a5146); --mint: light-dark(#e5f4e9, #233d30); --action: light-dark(#143e2c, #b8edc9); --action-label: light-dark(#fff, #132d21); max-width: 430px; margin: auto; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 24px; overflow: hidden;}
+  #detour-ticket-preview .dt-header, #detour-ticket-preview .dt-later div, #detour-ticket-preview .dt-document {display: flex; align-items: center; justify-content: space-between; gap: 10px;}
+  #detour-ticket-preview .dt-header {padding: 15px 18px; border-bottom: 1px solid var(--line);}
+  #detour-ticket-preview .dt-brand {display: inline-flex; gap: 8px; align-items: center; font-weight: 750; font-size: 20px; letter-spacing: -.045em;}
+  #detour-ticket-preview .dt-mark, #detour-ticket-preview .dt-file-icon {display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--mint); flex: none;}
+  #detour-ticket-preview .dt-demo, #detour-ticket-preview .dt-kicker {font-size: 12px; color: var(--soft); font-weight: 650; letter-spacing: .03em;}
+  #detour-ticket-preview .dt-body {padding: 18px; min-height: 333px;}
+  #detour-ticket-preview h2, #detour-ticket-preview h3, #detour-ticket-preview p {color: inherit; margin: 0;}
+  #detour-ticket-preview h2 {font-size: 30px; line-height: 1.13; letter-spacing: -.045em; margin: 5px 0 15px;}
+  #detour-ticket-preview h3 {font-size: 17px; line-height: 1.3;}
+  #detour-ticket-preview p {font-size: 13px; line-height: 1.45; color: var(--soft);}
+  #detour-ticket-preview .dt-next {border-radius: 16px; background: var(--mint); padding: 15px; display: grid; gap: 6px;}
+  #detour-ticket-preview .dt-next h3 {font-size: 20px; letter-spacing: -.025em;}
+  #detour-ticket-preview .dt-document {padding: 12px 0; border-bottom: 1px solid var(--line); justify-content: flex-start;}
+  #detour-ticket-preview .dt-document strong {font-size: 14px;}
+  #detour-ticket-preview .dt-document button {margin-inline-start: auto; flex: none;}
+  #detour-ticket-preview .dt-quiet {font-size: 11px;}
+  #detour-ticket-preview .dt-later {margin-top: 13px;}
+  #detour-ticket-preview .dt-later div {margin-top: 5px; font-size: 13px;}
+  #detour-ticket-preview .dt-button, #detour-ticket-preview select, #detour-ticket-preview .dt-nav button {font: inherit; font-size: 13px; min-height: 44px;}
+  #detour-ticket-preview .dt-button {padding: 8px 12px; border: 1px solid transparent; border-radius: 10px; background: var(--action); color: var(--action-label); font-weight: 650;}
+  #detour-ticket-preview .dt-secondary, #detour-ticket-preview select {background: var(--paper); color: var(--ink); border: 1px solid var(--line);}
+  #detour-ticket-preview .dt-plans-content {margin-top: 16px; display: grid; gap: 7px; justify-items: start;}
+  #detour-ticket-preview select {width: 100%; border-radius: 8px; padding: 6px; font-size: 16px;}
+  #detour-ticket-preview label {font-size: 13px; font-weight: 650; margin-top: 5px;}
+  #detour-ticket-preview .dt-actions {display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px;}
+  #detour-ticket-preview .dt-nav {display: grid; grid-template-columns: 1fr 1fr; padding: 7px 12px; gap: 8px; border-top: 1px solid var(--line);}
+  #detour-ticket-preview .dt-nav button {border: 0; border-radius: 10px; color: var(--soft); background: transparent; display: flex; align-items: center; justify-content: center; gap: 7px;}
+  #detour-ticket-preview .dt-nav [aria-current="page"] {color: var(--ink); background: var(--mint); font-weight: 650;}
+  #detour-ticket-preview .dt-pass {text-align: center; margin-top: 12px; border: 1px dashed var(--soft); border-radius: 16px; padding: 18px;}
+  #detour-ticket-preview .dt-pass h2 {font-size: 24px; margin-bottom: 7px;}
+  #detour-ticket-preview .dt-pass-code {margin: 13px auto 8px; background: var(--mint); width: 68px; height: 68px; border-radius: 10px; display: grid; place-items: center;}
+  #detour-ticket-preview .dt-pass-code svg {width: 42px; height: 42px;}
+  #detour-ticket-preview .dt-sr {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);}
+  @media (max-width: 350px) {
+    #detour-ticket-preview .dt-document {flex-wrap: wrap;}
+    #detour-ticket-preview .dt-document button {margin-inline-start: 44px;}
+  }
+</style>
+<script>
+  (() => {
+    const root = document.getElementById('detour-ticket-preview');
+    const stop = root.querySelector('select');
+    const status = root.querySelector('[data-status]');
+    let view = 'today';
+    let linkedStop = null;
+    let reviewing = false;
+
+    function render() {
+      const ready = linkedStop === 'gallery';
+      const step = reviewing ? 'review' : linkedStop ? 'linked' : 'empty';
+      root.querySelectorAll('[data-view]').forEach(panel => { panel.hidden = panel.dataset.view !== view; });
+      root.querySelectorAll('[data-step]').forEach(panel => { panel.hidden = panel.dataset.step !== step; });
+      root.querySelectorAll('nav button').forEach(button => {
+        if (button.dataset.action === (view === 'ticket' ? 'today' : view)) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      root.querySelector('[data-ticket-title]').textContent = ready ? 'Ticket ready' : 'Gallery admission';
+      root.querySelector('[data-ticket-subtitle]').textContent = ready ? 'Gallery admission · 3:00 pm' : 'Booking confirmed · No ticket linked';
+      const button = root.querySelector('[data-action="today-ticket"]');
+      button.textContent = ready ? 'Open ticket' : 'Add ticket';
+      button.classList.toggle('dt-secondary', !ready);
+      root.querySelector('[data-linked-description]').textContent = ready
+        ? 'National Gallery Singapore · Available on Today'
+        : 'Dinner at Lau Pa Sat · Linked to a later stop';
+    }
+
+    root.addEventListener('click', event => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      switch (button.dataset.action) {
+        case 'today': view = 'today'; break;
+        case 'plans': view = 'plans'; break;
+        case 'today-ticket': view = linkedStop === 'gallery' ? 'ticket' : 'plans'; break;
+        case 'sample': reviewing = true; stop.value = linkedStop || 'gallery'; break;
+        case 'cancel': reviewing = false; break;
+        case 'link':
+          linkedStop = stop.value;
+          reviewing = false;
+          status.textContent = 'Sample ticket linked to ' + stop.selectedOptions[0].textContent;
+          break;
+      }
+      render();
+      if (button.closest('[hidden]')) {
+        const active = root.querySelector('[data-view]:not([hidden])');
+        (reviewing && view === 'plans' ? stop : active.querySelector('button:not([hidden] button)'))?.focus();
+      }
+    });
+  })();
+</script>

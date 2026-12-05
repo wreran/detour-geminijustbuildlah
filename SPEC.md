@@ -31,7 +31,7 @@ One traveller, one city, one day, foreground mobile web application. Primary ver
 | P0 | Navigation and deployment | Real Google Maps handoff; working public Cloud Run URL, browser-tested. |
 | P1 | Detour workspace | Contextual Ask entry, basic chronological trip conversation and agent activity/results; reuse cards. |
 | P1 | Explorer | Start with location, interests, available time and optional commitments; next suggestion uses same state and tools. |
-| P1 | Travel readiness | Upload ticket screenshot, extract and confirm association, surface ticket and outstanding booking action on Today. Minimal Documents section/tab. |
+| P1 | Travel readiness | Import individual PDF, JPG or PNG tickets or one small ZIP from Plans. Extract and review activity matches, retain originals in the tab, and surface linked documents for the current or next stop on Today. Keep outstanding booking actions separate. |
 | P1 | Discovery | Up to two grounded nearby options compatible with time, preferences and route. Natural-language requests; reviews only if supported and attributed. |
 | P2 | Stretch | Live voice, weather alternatives, Managed Agents for longer research, review links, enhanced animation. Only after P0 works. |
 | Out | Future | Multi-day/group travel, OAuth/email/calendar integrations, embedded navigation, continuous background GPS/push, full offline wallet, payments, automatic bookings, crowds/accident detection. |
@@ -58,6 +58,8 @@ Dedicated expandable AI workspace with contextual entry from other screens. One 
 
 ### Documents
 
+Accept up to six individual PDF, JPG or PNG files, or one small ZIP of PDFs and screenshots in Plans. Use Gemini to classify the documents and suggest links to stops on the selected day. Let the traveller confirm links together, correct uncertain matches, or keep files unlinked. Originals and associations last until the page is reloaded or closed. Use synthetic documents in the public demo.
+
 Tickets and booking confirmations linked to activities, plus outstanding booking tasks. Keep booking status separate from scheduling status. Absence of uploaded document does not imply not booked. Ask when unclear. Retain original ticket for quick access; use synthetic tickets for public demo. For unbooked activities, surface verified official booking link or verified ticket-counter directions, or explicitly labelled search fallback. Do not invent requirements, availability or deadlines. No purchase or payment. If time is short, nest this in Plans and surface the most relevant document/action on Today.
 
 ### Shared card types and interaction states
@@ -72,7 +74,7 @@ Event-driven rather than continuously calling a model. Observe permitted foregro
 - Opportunity: surface optional discovery when time and context permit; easy dismissal.
 - Action needed: prioritise time-sensitive risk or confirmed outstanding booking. Explain why and show next action.
 
-Research independently within granted access and cost limits. Throttle and deduplicate; no Gemini call every clock tick. Re-alert dismissed issues only when materially changed. Do not assume user preferences authorise actions. Every itinerary mutation proposed by the agent requires approval. Fixed bookings cannot be moved or removed by the MVP. User retains manual correction. Allow pause/dismiss and location denied/manual fallback.
+Research independently within granted access and cost limits. Throttle and deduplicate; no Gemini call every clock tick. Re-alert dismissed issues only when materially changed. Do not assume user preferences authorise actions. Every itinerary mutation proposed by the agent requires approval. Fixed bookings cannot be moved or removed by the MVP. User retains manual correction and can dismiss alerts. Use browser permissions for location and hand off to Google Maps if location is denied or the traveller wants to set a different starting point.
 
 Approval shows original and proposed plan, reason, evidence, preserved commitments and trade-offs. Before applying, check state revision and current feasibility. If stale, refresh instead of silently applying. Update Today, Plans and relevant history together; store previous state for undo. Never claim success before the update occurs.
 
